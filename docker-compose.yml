@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: crud-postgres
+    environment:
+      POSTGRES_DB: crud_db
+      POSTGRES_USER: crud_user
+      POSTGRES_PASSWORD: crud_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - crud-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: crud-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - crud-network
+
+volumes:
+  postgres_data:
+
+networks:
+  crud-network:
+    driver: bridge
